@@ -1,0 +1,16 @@
+{% extends "base.peb" %}
+{% block title %}Home - Unileeds v2 {% endblock %}
+{% block content %}
+<h1>Home</h1>
+<h2>Next teaching session</h2>
+{% if session != null %}
+<h3>{{ session.moduleName}}</h3>
+<p>Date: {{ session.date}}</p>
+<p>Time: {{ session.startTime}} - {{ session.endTime}}</p>
+<p>Location: {{ session.location}}</p>
+{% else %}
+<p>No upcoming sessions</p>
+{% endif %}
+<p><a href="/timetable">View timetable</a></p>
+<p><a href="/attendance">Check in</a></p>
+{% endblock %}

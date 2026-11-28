@@ -1,0 +1,46 @@
+package proj
+
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.*
+import io.ktor.server.pebble.*
+import io.ktor.server.plugins.statuspages.*
+import io.pebbletemplates.pebble.loader.ClasspathLoader
+import java.time.Clock
+import java.time.LocalDate
+import java.time.ZoneId
+
+fun main(args: Array<String>) {
+    io.ktor.server.netty.EngineMain.main(args)
+}
+
+fun Application.module() {
+    val clock = Clock.system(ZoneId.of("Europe/London"))
+    configureApplication("", clock)
+}
+
+// Tests supply a temporary database and a fixed clock here.
+fun Application.configureApplication(databaseUrl: String, clock: Clock) {
+    configureTemplates()
+    install(StatusPages) {
+        exception<Exception> { call, error ->
+            this@configureApplication.log.error("Unable to process request", error)
+            call.response.status(HttpStatusCode.InternalServerError)
+            call.respondTemplate("error.peb", mapOf("message" to
+                "We could not complete your request. Please try again."))
+        }
+        status(HttpStatusCode.NotFound) { call, _ ->
+            call.respondTemplate("error.peb", mapOf("message" to "Page not found."))
+        }
+    }
+    configureRouting(databaseUrl, clock)
+}
+
+fun Application.configureTemplates(){
+    install(Pebble){
+        loader(
+            ClasspathLoader().apply{
+                prefix="templates"
+            }
+        )
+    }
+}

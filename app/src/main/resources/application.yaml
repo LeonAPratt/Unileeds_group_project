@@ -1,0 +1,7 @@
+ktor:
+  application:
+    modules:
+      - proj.ApplicationKt.module
+
+  deployment:
+    port: 5000
