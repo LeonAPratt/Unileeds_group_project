@@ -1,3 +1,8 @@
-body{
-    
-}
+body { margin: 1rem; color: black; background: white; }
+nav { margin: 1rem 0; }
+nav a { display: inline-block; margin: 0 .75rem .5rem 0; }
+.timetable { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid black; padding: .5rem; text-align: left; vertical-align: top; }
+td { min-width: 8rem; }
+input { max-width: 100%; box-sizing: border-box; }

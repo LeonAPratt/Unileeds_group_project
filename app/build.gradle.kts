@@ -27,6 +27,7 @@ dependencies {
     implementation("io.ktor:ktor-server-pebble-jvm:$ktorVersion")
     implementation("io.ktor:ktor-server-status-pages-jvm:$ktorVersion")
     implementation("io.ktor:ktor-server-config-yaml-jvm:$ktorVersion")
+    implementation("org.xerial:sqlite-jdbc:3.54.1.0")
 
 }
 

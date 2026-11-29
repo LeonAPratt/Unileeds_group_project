@@ -19,7 +19,8 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         staticResources("/static", "static")
 
         get("/"){
-            call.respond(PebbleContent("home.peb", emptyMap()))
+            val next_session = nextSession(databaseURL, LocalDateTime.now(clock))
+            call.respond(PebbleContent("home.peb", if (next_session == null) emptyMap() else mapOf("session" to next_session)))
         }
 
         get("/timetable"){

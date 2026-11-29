@@ -14,8 +14,10 @@ fun main(args: Array<String>) {
 }
 
 fun Application.module() {
+    val databaseUrl = environment.config.property("database.url").getString()
     val clock = Clock.system(ZoneId.of("Europe/London"))
-    configureApplication("", clock)
+    initialiseDatabase(databaseUrl, LocalDate.now(clock))
+    configureApplication(databaseUrl, clock)
 }
 
 // Tests supply a temporary database and a fixed clock here.
