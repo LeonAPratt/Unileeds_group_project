@@ -21,5 +21,10 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         get("/"){
             call.respond(PebbleContent("home.peb", emptyMap()))
         }
+
+        get("/timetable"){
+            call.respond(PebbleContent("timetable.peb",emptyMap()))
+        }
+
     }
 }

@@ -1,0 +1,30 @@
+{% extends "base.peb" %}
+{% block title %}Timetable{% endblock %}
+{% block content %}
+<h1>Weekly timetable</h1>
+<p>Week beginning {{ week }}</p>
+<nav aria-label="Week navigation">
+    <a href="/timetable?week={{ previousWeek }}">Previous week</a>
+    <a href="/timetable">Current week</a>
+    <a href="/timetable?week={{ nextWeek }}">Next week</a>
+</nav>
+{% if empty %}<p>No sessions are scheduled for this week.</p>{% endif %}
+<div class="timetable" role="region" aria-label="Weekly timetable" tabindex="0">
+<table>
+    <caption>Teaching sessions: {{ week }} to {{ weekEnd }}</caption>
+    <thead><tr>
+        {% for day in days %}<th scope="col">{{ day.name }}<br>{{ day.date }}</th>{% endfor %}
+    </tr></thead>
+    <tbody><tr>
+        {% for day in days %}
+        <td>
+            {% for session in day.sessions %}
+            <p><strong>{{ session.moduleName }}</strong><br>
+                {{ session.startTime }} - {{ session.endTime }}<br>{{ session.location }}</p>
+            {% endfor %}
+        </td>
+        {% endfor %}
+    </tr></tbody>
+</table>
+</div>
+{% endblock %}
