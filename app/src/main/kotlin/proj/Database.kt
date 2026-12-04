@@ -91,6 +91,40 @@ private fun ResultSet.makeSession() = TeachingSession(
     getInt("id"), getString("module_code"), getString("module_name"), getString("date"), getString("start_time"), getString("end_time"), getString("location")
 )
 
+
+fun check_in(url:String, code:String, now:LocalDateTime):String{
+    if (code.isBlank()) return "Please enter a valid attendance code"
+    openDatabase(url).use {db -> 
+    
+        val sessionId = db.prepareStatement("""
+            SELECT id FROM sessions WHERE attendance_code = ? AND date = ? AND start_time < ? AND end_time > ?
+        """.trimIndent()).use() {statement ->
+            statement.setString(1, code)
+            statement.setString(2, now.toLocalDate().toString())
+            statement.setString(3, now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss")))
+            statement.setString(4, now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss")))
+            statement.executeQuery().use {if (it.next()) it.getInt("id") else null}
+        }
+        if (sessionId == null) return "No active session matches that code."
+        db.prepareStatement("""
+        INSERT INTO attendance (session_id, time) VALUES (?, ?)
+        """.trimIndent()).use {statement ->
+            statement.setInt(1,sessionId)
+            statement.setString(2, now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss")))
+            if (statement.executeUpdate() == 1){
+                db.prepareStatement("""
+                UPDATE sessions SET checked_in = TRUE WHERE id = ?
+                """.trimIndent()).use{ statement ->
+                    statement.setInt(1, sessionId)
+                    if (statement.executeUpdate() == 1) return "Attendance recorded successfully."
+                    else return "Error while checking in"
+                }
+            }
+            else {return "You have already checked in to this session."}
+        }
+    }
+}
+
 fun nextSession(url:String, now:LocalDateTime): TeachingSession?=
     openDatabase(url).use {db -> 
     

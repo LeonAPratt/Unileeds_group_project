@@ -43,5 +43,19 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
             call.respond(PebbleContent("timetable.peb", mapOf("days" to days, "week" to monday.toString(), "weekEnd" to monday.plusDays(6).toString(), "previousWeek" to monday.minusWeeks(1).toString(), "nextWeek" to monday.plusWeeks(1).toString(), "empty" to sessions.isEmpty())))
         }
 
+        get("/attendance"){
+            call.respond(PebbleContent("attendance.peb", emptyMap()))
+        }
+
+        get("/checkin"){
+            call.respond(PebbleContent("checkin.peb", emptyMap()))
+        }
+
+        post("/checkin"){
+            val parameters = call.receiveParameters()
+            val response = check_in(databaseURL, parameters["code"] ?: "", LocalDateTime.now(clock))
+            call.respondTemplate("attendance.peb", mapOf("response" to response))
+        }
+
     }
 }

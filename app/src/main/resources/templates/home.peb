@@ -13,7 +13,8 @@
 {% endif %}
 <div class="grid">
     <p><a href="/timetable">View timetable</a></p>
-    <p><a href="/attendance">Check in</a></p>
+    <p><a href="/checkin">Check in</a></p>
+    <p><a href="/attendance">My attendance</a></p>
     <p><a href="https://minerva.leeds.ac.uk/ultra/institution-page">Minerva</a></p>
     <p><a href="https://outlook.cloud.microsoft/mail/">Outlook</a></p>
 </div>

@@ -7,6 +7,8 @@ import io.ktor.server.plugins.statuspages.*
 import io.pebbletemplates.pebble.loader.ClasspathLoader
 import java.time.Clock
 import java.time.LocalDate
+import java.time.LocalDateTime
+
 import java.time.ZoneId
 
 fun main(args: Array<String>) {
@@ -15,12 +17,18 @@ fun main(args: Array<String>) {
 
 fun Application.module() {
     val databaseUrl = environment.config.property("database.url").getString()
-    val clock = Clock.system(ZoneId.of("Europe/London"))
+    //val clock = Clock.system(ZoneId.of("Europe/London"))
+    val zone = ZoneId.of("Europe/London")
+    val clock = Clock.fixed(
+        LocalDateTime.of(2026, 12, 7, 10, 5)
+        .atZone(zone)
+        .toInstant(),
+        zone
+    )
     initialiseDatabase(databaseUrl, LocalDate.now(clock))
     configureApplication(databaseUrl, clock)
 }
 
-// Tests supply a temporary database and a fixed clock here.
 fun Application.configureApplication(databaseUrl: String, clock: Clock) {
     configureTemplates()
     install(StatusPages) {

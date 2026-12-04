@@ -8,7 +8,8 @@
     <a href="/timetable">Current week</a>
     <a href="/timetable?week={{ nextWeek }}">Next week</a>
 </nav>
-{% if empty %}<p>No sessions are scheduled for this week.</p>{% endif %}
+{% if empty %}<p>No sessions are scheduled for this week.</p>
+{% else %}
 <div class="timetable" role="region" aria-label="Weekly timetable" tabindex="0">
 <table>
     <caption>Teaching sessions: {{ week }} to {{ weekEnd }}</caption>
@@ -26,5 +27,7 @@
         {% endfor %}
     </tr></tbody>
 </table>
+
 </div>
+{% endif %}
 {% endblock %}
