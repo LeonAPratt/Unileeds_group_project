@@ -13,6 +13,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeParseException
 
+data class TimeTableDay(val date:String, val name:String, val sessions: List<TeachingSession>)
 
 fun Application.configureRouting(databaseURL:String, clock: Clock){
     routing{
@@ -24,7 +25,22 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         }
 
         get("/timetable"){
-            call.respond(PebbleContent("timetable.peb",emptyMap()))
+            val supplied_week = call.queryParameters["week"]
+            val selectedDate = if(supplied_week == null){
+                LocalDate.now(clock)
+            }else{
+                LocalDate.parse(supplied_week)
+            }
+
+            val monday = mondayOf(selectedDate)
+            
+            val sessions = getWeek(databaseURL, monday)
+            val days = (0..6L).map { offset ->
+                val date = monday.plusDays(offset)
+                TimeTableDay(date.toString(), date.dayOfWeek.toString().lowercase().replaceFirstChar {it.titlecase()}, sessions.filter {it.date == date.toString()})
+                }
+            
+            call.respond(PebbleContent("timetable.peb", mapOf("days" to days, "week" to monday.toString(), "weekEnd" to monday.plusDays(6).toString(), "previousWeek" to monday.minusWeeks(1).toString(), "nextWeek" to monday.plusWeeks(1).toString(), "empty" to sessions.isEmpty())))
         }
 
     }

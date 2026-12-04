@@ -105,3 +105,17 @@ fun nextSession(url:String, now:LocalDateTime): TeachingSession?=
 
     }
     }
+
+fun getWeek(url:String, monday:LocalDate): List<TeachingSession> = 
+    openDatabase(url).use {db ->
+    db.prepareStatement(""" 
+    SELECT * FROM sessions WHERE date >= ? AND date < ? ORDER BY date, start_time, id;
+    """).use() { statement ->
+        statement.setString(1, monday.toString())
+        statement.setString(2, monday.plusWeeks(1).toString())
+        statement.executeQuery().use {results ->
+            buildList {while (results.next()) add(results.makeSession())}
+        }
+    }
+    
+    }
