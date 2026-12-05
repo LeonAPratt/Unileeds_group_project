@@ -8,7 +8,10 @@
 </head>
 <body>
     <nav aria-label="Main navigation">
-    <a href="/">Home</a>
+        <a href="/"><strong>UniLeeds</strong></a>
+        <a href="/timetable"><strong>Timetable</strong></a>
+        <a href="/attendance"><strong>My attendance</strong></a>
+        <a href="/checkin"><strong>Check in</strong></a>
     </nav>
     <main id = "main">
         {% block content %} {% endblock %}

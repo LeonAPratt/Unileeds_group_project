@@ -2,20 +2,27 @@
 {% block title %}Home - Unileeds v2 {% endblock %}
 {% block content %}
 <h1>Home</h1>
-<h2>Next teaching session</h2>
-{% if session != null %}
-<h3>{{ session.moduleName}}</h3>
-<p>Date: {{ session.date}}</p>
-<p>Time: {{ session.startTime}} - {{ session.endTime}}</p>
-<p>Location: {{ session.location}}</p>
-{% else %}
-<p>No upcoming sessions</p>
-{% endif %}
+<div class="card">
+    <div class="card-header">
+    <img src="/static/icons/calendar.svg" class="icon">
+    <h2>Next teaching session</h2>
+    </div>
+    <div class="card-body">
+    {% if session != null %}
+    <h3>{{ session.moduleName}}</h3>
+    <p><img src="/static/icons/calendar.svg" class="icon">Date: {{ session.date}}</p>
+    <p><img src="/static/icons/clock.svg" class="icon">Time: {{ session.startTime}} - {{ session.endTime}}</p>
+    <p><img src="/static/icons/map.svg" class="icon">Location: {{ session.location}}</p>
+    {% else %}
+    <p>No upcoming sessions</p>
+    {% endif %}
+    </div>
+</div>
 <div class="grid">
-    <p><a href="/timetable">View timetable</a></p>
-    <p><a href="/checkin">Check in</a></p>
-    <p><a href="/attendance">My attendance</a></p>
-    <p><a href="https://minerva.leeds.ac.uk/ultra/institution-page">Minerva</a></p>
-    <p><a href="https://outlook.cloud.microsoft/mail/">Outlook</a></p>
+    <a class="card link-card" href="/checkin"><img src="/static/icons/checkin.svg" class="icon"> Check in</a>
+    <a class="card link-card" href="/attendance"><img src="/static/icons/attendance.svg"class="icon">My attendance</a>
+    <a class="card link-card" href="https://minerva.leeds.ac.uk/ultra/institution-page"><img src="/static/icons/minerva.svg"class="icon">Minerva</a>
+    <a class="card link-card" href="https://outlook.cloud.microsoft/mail/"><img src="/static/icons/email.svg"class="icon">Outlook</a>
+    <a class="card link-card" href="/timetable"><img src="/static/icons/timetable.svg"class="icon">View timetable</a>
 </div>
 {% endblock %}
