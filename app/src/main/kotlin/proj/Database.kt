@@ -17,7 +17,14 @@ data class TeachingSession(
     val date:String,
     val startTime:String,
     val endTime:String,
-    val location:String
+    val location:String,
+    val checked_in:Boolean
+)
+
+data class CheckInSession(
+    val id:Int,
+    val session_id:Int,
+    val time:String
 )
 
 fun mondayOf(date: LocalDate): LocalDate =
@@ -88,7 +95,11 @@ fun initialiseDatabase(url: String, today: LocalDate, seedDemo: Boolean = true) 
 }
 
 private fun ResultSet.makeSession() = TeachingSession(
-    getInt("id"), getString("module_code"), getString("module_name"), getString("date"), getString("start_time"), getString("end_time"), getString("location")
+    getInt("id"), getString("module_code"), getString("module_name"), getString("date"), getString("start_time"), getString("end_time"), getString("location"), getBoolean("checked_in")
+)
+
+private fun ResultSet.makeCheckin() = CheckInSession(
+    getInt("id"), getInt("session_id"), getString("time")
 )
 
 
@@ -152,4 +163,28 @@ fun getWeek(url:String, monday:LocalDate): List<TeachingSession> =
         }
     }
     
+    }
+
+fun getPreviousSessions(url: String, now:LocalDateTime): List<TeachingSession> = 
+    openDatabase(url).use {db ->
+        db.prepareStatement("""
+        SELECT * FROM sessions WHERE date < ? OR (date = ? AND end_time || ':00' < ?)
+        """.trimIndent()).use() {statement ->
+            statement.setString(1, now.toLocalDate().toString())
+            statement.setString(2, now.toLocalDate().toString())
+            statement.setString(3, now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss")))
+            statement.executeQuery().use {results ->
+            buildList {while (results.next()) add(results.makeSession())}
+        }
+        }
+    }
+
+fun getCheckIns(url:String): List<CheckInSession> = 
+    openDatabase(url).use {db ->
+        db.prepareStatement("""
+        SELECT * FROM attendance
+        """.trimIndent()).use() {statement ->
+            statement.executeQuery().use {results ->
+            buildList {while (results.next()) add(results.makeCheckin())}
+        }}
     }

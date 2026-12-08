@@ -44,7 +44,9 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         }
 
         get("/attendance"){
-            call.respond(PebbleContent("attendance.peb", emptyMap()))
+            val sessions = getPreviousSessions(databaseURL, LocalDateTime.now(clock))
+            val checkins = getCheckIns(databaseURL)
+            call.respond(PebbleContent("attendance.peb", mapOf("checkins" to checkins, "sessions" to sessions)))
         }
 
         get("/checkin"){
@@ -54,8 +56,9 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         post("/checkin"){
             val parameters = call.receiveParameters()
             val response = check_in(databaseURL, parameters["code"] ?: "", LocalDateTime.now(clock))
-            call.respondTemplate("attendance.peb", mapOf("response" to response))
+            call.respond(PebbleContent("attendance.peb", mapOf("response" to response)))
         }
+
 
     }
 }

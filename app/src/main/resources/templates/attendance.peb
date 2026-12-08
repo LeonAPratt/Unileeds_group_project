@@ -1,0 +1,83 @@
+{% extends "base.peb" %}
+{% block title %}Attendance - Unileeds v2 {% endblock %}
+{% block content %}
+<main>
+    <h1>My attendance</h1>
+    <div class="grid">
+        <div class = "card">
+            <div class="card-header">Overall attendance</div>
+
+            <div class = "card-body">
+                <div class = "chart-container">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+                <span id="attendancePercentage"></span>
+            </div>
+
+        </div>
+
+        <div class = "card">
+            <div class="card-header">Check in history</div>
+
+            <div class = "card-body">
+                {% for checkin in checkins %}
+                    {%for session in sessions %}
+                        {%if checkin.session_id == session.id %}
+                            <div class = "checkin-item">
+                                <strong>
+                                    {{session.moduleCode}} - {{session.moduleName}}
+                                </strong>
+                                <p>Session: {{session.date}}</p>
+                                <p>Time: {{checkin.time}}</p>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+
+</main>
+<script>
+    const sessions = [
+        {% for session in sessions %}
+            {%if session.checked_in%}
+                true,
+            {%else%}
+                false,
+            {% endif %}
+        {% endfor %}
+    ];
+
+    const attended = sessions.filter(s=>s).length;
+    const missed = sessions.length - attended;
+    let percentage = 0;
+    if (sessions.length > 0){
+        percentage = Math.round(attended/sessions.length *100);
+    }
+
+    document.getElementById("attendancePercentage").textContent = percentage>0 ? percentage + "%" : "N/A";
+
+    new Chart(document.getElementById("attendanceChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Attended", "Missed"],
+            datasets: [{
+                data: [attended, missed],
+                backgroundColor: ["#174e80", "#e1e5eb"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: "75%",
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+</script>
+{% endblock %}
