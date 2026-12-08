@@ -35,12 +35,12 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
             val monday = mondayOf(selectedDate)
             
             val sessions = getWeek(databaseURL, monday)
-            val days = (0..6L).map { offset ->
+            val days = (0..4L).map { offset ->
                 val date = monday.plusDays(offset)
                 TimeTableDay(date.toString(), date.dayOfWeek.toString().lowercase().replaceFirstChar {it.titlecase()}, sessions.filter {it.date == date.toString()})
                 }
             
-            call.respond(PebbleContent("timetable.peb", mapOf("days" to days, "week" to monday.toString(), "weekEnd" to monday.plusDays(6).toString(), "previousWeek" to monday.minusWeeks(1).toString(), "nextWeek" to monday.plusWeeks(1).toString(), "empty" to sessions.isEmpty())))
+            call.respond(PebbleContent("timetable.peb", mapOf("days" to days, "week" to monday.toString(), "weekEnd" to monday.plusDays(4).toString(), "previousWeek" to monday.minusWeeks(1).toString(), "nextWeek" to monday.plusWeeks(1).toString(), "empty" to sessions.isEmpty())))
         }
 
         get("/attendance"){
