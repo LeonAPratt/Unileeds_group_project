@@ -15,6 +15,12 @@ import java.time.format.DateTimeParseException
 
 data class TimeTableDay(val date:String, val name:String, val sessions: List<TeachingSession>)
 
+fun GetAttendanceData(url:String, now:LocalDateTime): Pair< List<TeachingSession>, List<CheckInSession>>{
+    val sessions = getPreviousSessions(url, now)
+    val checkins = getCheckIns(url).reversed()
+    return Pair(sessions, checkins)
+}
+
 fun Application.configureRouting(databaseURL:String, clock: Clock){
     routing{
         staticResources("/static", "static")
@@ -44,8 +50,7 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         }
 
         get("/attendance"){
-            val sessions = getPreviousSessions(databaseURL, LocalDateTime.now(clock))
-            val checkins = getCheckIns(databaseURL)
+            val (sessions, checkins) = GetAttendanceData(databaseURL, LocalDateTime.now(clock))
             call.respond(PebbleContent("attendance.peb", mapOf("checkins" to checkins, "sessions" to sessions)))
         }
 
@@ -56,7 +61,13 @@ fun Application.configureRouting(databaseURL:String, clock: Clock){
         post("/checkin"){
             val parameters = call.receiveParameters()
             val response = check_in(databaseURL, parameters["code"] ?: "", LocalDateTime.now(clock))
-            call.respond(PebbleContent("attendance.peb", mapOf("response" to response)))
+            if (response == "Attendance recorded successfully."){
+                val (sessions, checkins) = GetAttendanceData(databaseURL, LocalDateTime.now(clock))
+                call.respond(PebbleContent("attendance.peb", mapOf("checkins" to checkins, "sessions" to sessions)))
+            }
+            else{
+                call.respond(PebbleContent("checkin.peb", mapOf("response" to response)))
+            }
         }
 
 

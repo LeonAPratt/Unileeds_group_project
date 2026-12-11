@@ -17,14 +17,14 @@ fun main(args: Array<String>) {
 
 fun Application.module() {
     val databaseUrl = environment.config.property("database.url").getString()
-    val clock = Clock.system(ZoneId.of("Europe/London"))
-    //val zone = ZoneId.of("Europe/London")
-    //val clock = Clock.fixed(
-    //    LocalDateTime.of(2026, 12, 7, 10, 5)
-    //    .atZone(zone)
-    //    .toInstant(),
-    //    zone
-    //)
+    //val clock = Clock.system(ZoneId.of("Europe/London"))
+    val zone = ZoneId.of("Europe/London")
+    val clock = Clock.fixed(
+        LocalDateTime.of(2026, 12, 15, 14, 45)
+        .atZone(zone)
+        .toInstant(),
+        zone
+    )
     initialiseDatabase(databaseUrl, LocalDate.now(clock))
     configureApplication(databaseUrl, clock)
 }

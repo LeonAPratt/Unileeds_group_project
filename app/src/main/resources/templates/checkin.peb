@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Check-in to a session</h1>
 <p>Enter the attendance code for your teaching session.</p>
-{% if response %}<p role="status">{{ response }}</p>{% endif %}
+{% if response %}<p role="status" class="error">{{ response }}</p>{% endif %}
 <form action="/checkin" method="post">
     <p><label for="code">Attendance code</label>
     <input type="text" id="code" name="code" required></p>

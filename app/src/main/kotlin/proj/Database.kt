@@ -140,7 +140,7 @@ fun nextSession(url:String, now:LocalDateTime): TeachingSession?=
     openDatabase(url).use {db -> 
     
     db.prepareStatement("""
-    SELECT * FROM sessions WHERE date > ? OR (date = ? AND start_time || ':00' >= ?)
+    SELECT * FROM sessions WHERE date > ? OR (date = ? AND end_time || ':00' >= ?)
     ORDER BY date, start_time, id LIMIT 1;
     """.trimIndent()).use() {statement ->
         statement.setString(1, now.toLocalDate().toString())
@@ -168,7 +168,7 @@ fun getWeek(url:String, monday:LocalDate): List<TeachingSession> =
 fun getPreviousSessions(url: String, now:LocalDateTime): List<TeachingSession> = 
     openDatabase(url).use {db ->
         db.prepareStatement("""
-        SELECT * FROM sessions WHERE date < ? OR (date = ? AND end_time || ':00' < ?)
+        SELECT * FROM sessions WHERE date < ? OR (date = ? AND start_time || ':00' <= ?)
         """.trimIndent()).use() {statement ->
             statement.setString(1, now.toLocalDate().toString())
             statement.setString(2, now.toLocalDate().toString())

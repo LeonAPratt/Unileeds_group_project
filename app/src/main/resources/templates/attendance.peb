@@ -10,8 +10,8 @@
             <div class = "card-body">
                 <div class = "chart-container">
                     <canvas id="attendanceChart"></canvas>
+                    <span id="attendancePercentage"></span>
                 </div>
-                <span id="attendancePercentage"></span>
             </div>
 
         </div>
@@ -19,7 +19,7 @@
         <div class = "card">
             <div class="card-header">Check in history</div>
 
-            <div class = "card-body">
+            <div class = "card-body checkin-history">
                 {% for checkin in checkins %}
                     {%for session in sessions %}
                         {%if checkin.session_id == session.id %}
