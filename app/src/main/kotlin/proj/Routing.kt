@@ -18,6 +18,7 @@ data class TimeTableDay(val date:String, val name:String, val sessions: List<Tea
 fun Application.configureRouting(databaseURL:String, clock: Clock){
     routing{
         staticResources("/static", "static")
+        notificationRoutes(databaseURL, clock)
 
         get("/"){
             val next_session = nextSession(databaseURL, LocalDateTime.now(clock))
