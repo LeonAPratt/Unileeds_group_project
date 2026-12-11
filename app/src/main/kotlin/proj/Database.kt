@@ -58,6 +58,7 @@ fun initialiseDatabase(url: String, today: LocalDate, seedDemo: Boolean = true) 
                 )
             """.trimIndent())
         }
+        initialiseNotifications(db)
         val empty = db.createStatement().use { statement ->
             statement.executeQuery("SELECT COUNT(*) FROM sessions").use {
                 it.next()

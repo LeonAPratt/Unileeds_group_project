@@ -13,6 +13,7 @@
         <a href="/timetable"><strong>Timetable</strong></a>
         <a href="/attendance"><strong>My attendance</strong></a>
         <a href="/checkin"><strong>Check in</strong></a>
+        <a href="/notifications"><strong>Notifications</strong></a>
     </nav>
     <main id = "main">
         {% block content %} {% endblock %}
